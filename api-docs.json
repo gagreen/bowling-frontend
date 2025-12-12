@@ -26,6 +26,10 @@
       "description": "직원 관리 API"
     },
     {
+      "name": "방문 기록",
+      "description": "방문 등록 API"
+    },
+    {
       "name": "사용자 인증",
       "description": "일반 사용자 인증 API"
     },
@@ -68,6 +72,10 @@
     {
       "name": "대기열 (직원)",
       "description": "직원 대기열 관리 API"
+    },
+    {
+      "name": "방문 통계 (직원)",
+      "description": "볼링장 방문 통계 조회 API"
     }
   ],
   "paths": {
@@ -307,6 +315,36 @@
                 }
               }
             }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/visit-logs": {
+      "post": {
+        "tags": [
+          "방문 기록"
+        ],
+        "summary": "방문 등록",
+        "description": "볼링장 방문을 등록합니다.",
+        "operationId": "registerVisit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitLogRegisterDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "등록 성공"
           }
         },
         "security": [
@@ -1326,6 +1364,33 @@
         ]
       }
     },
+    "/staff-api/visit-logs/statistics": {
+      "get": {
+        "tags": [
+          "방문 통계 (직원)"
+        ],
+        "summary": "배정된 볼링장 방문 통계 조회",
+        "description": "현재 로그인한 직원이 배정된 볼링장의 방문 통계를 조회합니다.",
+        "operationId": "getAssignedCenterStatistics",
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitLogStatisticsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
     "/staff-api/staffs": {
       "get": {
         "tags": [
@@ -1577,6 +1642,18 @@
           "district",
           "state",
           "updatedAt"
+        ]
+      },
+      "VisitLogRegisterDto": {
+        "type": "object",
+        "properties": {
+          "centerId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "centerId"
         ]
       },
       "FrameRecordDto": {
@@ -2337,6 +2414,93 @@
           },
           "shouldWait": {
             "type": "boolean"
+          }
+        }
+      },
+      "CenterVisitStatisticsDto": {
+        "type": "object",
+        "properties": {
+          "centerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "centerName": {
+            "type": "string"
+          },
+          "visitCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastVisitedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "VisitLogItemDto": {
+        "type": "object",
+        "properties": {
+          "logId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "centerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "centerName": {
+            "type": "string"
+          },
+          "visitedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "VisitLogStatisticsDto": {
+        "type": "object",
+        "properties": {
+          "totalVisits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "centerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "centerName": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "todayVisits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "thisWeekVisits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "thisMonthVisits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "recentVisits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VisitLogItemDto"
+            }
+          },
+          "centerVisitStatistics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CenterVisitStatisticsDto"
+            }
           }
         }
       }

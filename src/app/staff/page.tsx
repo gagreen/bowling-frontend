@@ -1,6 +1,6 @@
 "use client";
 
-import { CreateCenterDto, LaneStatus, LaneVo, QueueVo, staffApi, StaffCenterVo, UpdateCenterDto } from "@/apis/staff";
+import { CreateCenterDto, LaneStatus, LaneVo, QueueVo, staffApi, StaffCenterVo, UpdateCenterDto, VisitLogStatisticsDto } from "@/apis/staff";
 import { WaitingListItem } from "@/apis/centers";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "../page.module.css";
 
-type TabType = "center" | "lanes" | "queues";
+type TabType = "center" | "lanes" | "queues" | "statistics";
 
 export default function StaffPage() {
   const router = useRouter();
@@ -22,6 +22,8 @@ export default function StaffPage() {
   const [centerLoading, setCenterLoading] = useState(false);
   const [lanesLoading, setLanesLoading] = useState(false);
   const [queuesLoading, setQueuesLoading] = useState(false);
+  const [statisticsLoading, setStatisticsLoading] = useState(false);
+  const [statistics, setStatistics] = useState<VisitLogStatisticsDto | null>(null);
   
   // 레인 배정 선택 상태 (레인 ID -> 선택된 대기열 ID)
   const [selectedQueueForLane, setSelectedQueueForLane] = useState<Map<number, number>>(new Map());
@@ -107,6 +109,21 @@ export default function StaffPage() {
     }
   };
 
+  // 방문 통계 조회
+  const loadStatistics = async () => {
+    if (!center) return;
+    setStatisticsLoading(true);
+    try {
+      const response = await staffApi.getVisitStatistics();
+      const statisticsData = response.data.data;
+      setStatistics(statisticsData);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "방문 통계를 불러오는 중 오류가 발생했습니다.");
+    } finally {
+      setStatisticsLoading(false);
+    }
+  };
+
   useEffect(() => {
     // 로딩 중이면 리다이렉트하지 않음
     if (isLoading) {
@@ -128,6 +145,8 @@ export default function StaffPage() {
         // 레인 배정 관리 탭에서는 레인과 대기열을 모두 로드
         loadLanes();
         loadQueues();
+      } else if (activeTab === "statistics") {
+        loadStatistics();
       }
     }
   }, [center, activeTab]);
@@ -227,6 +246,27 @@ export default function StaffPage() {
             }}
           >
             레인 배정 관리
+          </button>
+          <button
+            onClick={() => setActiveTab("statistics")}
+            disabled={!center}
+            style={{
+              padding: "12px 24px",
+              border: "none",
+              background: "none",
+              fontSize: "16px",
+              fontWeight: 600,
+              cursor: center ? "pointer" : "not-allowed",
+              color: center
+                ? activeTab === "statistics"
+                  ? "#38bdf8"
+                  : "#9ca3af"
+                : "#6b7280",
+              borderBottom: activeTab === "statistics" ? "2px solid #38bdf8" : "2px solid transparent",
+              marginBottom: "-1px",
+            }}
+          >
+            방문 통계
           </button>
         </div>
 
@@ -843,6 +883,139 @@ export default function StaffPage() {
                     </div>
                   )}
                 </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* 방문 통계 탭 */}
+        {activeTab === "statistics" && (
+          <div>
+            {statisticsLoading ? (
+              <div style={{ textAlign: "center", padding: "40px", color: "#9ca3af" }}>
+                방문 통계를 불러오는 중...
+              </div>
+            ) : statistics ? (
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
+                  <h3 style={{ color: "#ffffff", margin: 0 }}>방문 통계</h3>
+                  <button
+                    onClick={loadStatistics}
+                    disabled={statisticsLoading}
+                    style={{
+                      padding: "8px 16px",
+                      backgroundColor: statisticsLoading ? "#6b7280" : "#3b82f6",
+                      color: "#fff",
+                      border: "none",
+                      borderRadius: "6px",
+                      fontSize: "14px",
+                      fontWeight: 600,
+                      cursor: statisticsLoading ? "not-allowed" : "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
+                    <span>🔄</span>
+                    {statisticsLoading ? "새로고침 중..." : "새로고침"}
+                  </button>
+                </div>
+
+                {/* 전체 통계 카드 */}
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", marginBottom: "32px" }}>
+                  <div style={{ padding: "20px", backgroundColor: "rgba(59, 130, 246, 0.1)", borderRadius: "12px", border: "1px solid rgba(59, 130, 246, 0.3)" }}>
+                    <div style={{ color: "#9ca3af", fontSize: "14px", marginBottom: "8px" }}>전체 방문 수</div>
+                    <div style={{ color: "#ffffff", fontSize: "32px", fontWeight: 700 }}>{statistics.totalVisits.toLocaleString()}</div>
+                  </div>
+                  <div style={{ padding: "20px", backgroundColor: "rgba(16, 185, 129, 0.1)", borderRadius: "12px", border: "1px solid rgba(16, 185, 129, 0.3)" }}>
+                    <div style={{ color: "#9ca3af", fontSize: "14px", marginBottom: "8px" }}>오늘 방문</div>
+                    <div style={{ color: "#ffffff", fontSize: "32px", fontWeight: 700 }}>{statistics.todayVisits.toLocaleString()}</div>
+                  </div>
+                  <div style={{ padding: "20px", backgroundColor: "rgba(139, 92, 246, 0.1)", borderRadius: "12px", border: "1px solid rgba(139, 92, 246, 0.3)" }}>
+                    <div style={{ color: "#9ca3af", fontSize: "14px", marginBottom: "8px" }}>이번 주 방문</div>
+                    <div style={{ color: "#ffffff", fontSize: "32px", fontWeight: 700 }}>{statistics.thisWeekVisits.toLocaleString()}</div>
+                  </div>
+                  <div style={{ padding: "20px", backgroundColor: "rgba(236, 72, 153, 0.1)", borderRadius: "12px", border: "1px solid rgba(236, 72, 153, 0.3)" }}>
+                    <div style={{ color: "#9ca3af", fontSize: "14px", marginBottom: "8px" }}>이번 달 방문</div>
+                    <div style={{ color: "#ffffff", fontSize: "32px", fontWeight: 700 }}>{statistics.thisMonthVisits.toLocaleString()}</div>
+                  </div>
+                </div>
+
+                {/* 최근 방문 내역 */}
+                <div style={{ marginBottom: "32px" }}>
+                  <h4 style={{ color: "#ffffff", fontSize: "18px", fontWeight: 600, marginBottom: "16px" }}>
+                    최근 방문 내역
+                  </h4>
+                  {statistics.recentVisits && statistics.recentVisits.length > 0 ? (
+                    <div style={{ display: "grid", gap: "12px" }}>
+                      {statistics.recentVisits.map((visit) => (
+                        <div
+                          key={visit.logId}
+                          style={{
+                            padding: "16px",
+                            backgroundColor: "rgba(255, 255, 255, 0.05)",
+                            borderRadius: "8px",
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                          }}
+                        >
+                          <div>
+                            <div style={{ color: "#ffffff", fontSize: "16px", fontWeight: 600 }}>
+                              {visit.centerName}
+                            </div>
+                            <div style={{ color: "#9ca3af", fontSize: "14px", marginTop: "4px" }}>
+                              방문 시간: {new Date(visit.visitedAt).toLocaleString("ko-KR")}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div style={{ textAlign: "center", padding: "40px", color: "#9ca3af", backgroundColor: "rgba(255, 255, 255, 0.05)", borderRadius: "8px" }}>
+                      최근 방문 내역이 없습니다.
+                    </div>
+                  )}
+                </div>
+
+                {/* 볼링장별 통계 */}
+                {statistics.centerVisitStatistics && statistics.centerVisitStatistics.length > 0 && (
+                  <div>
+                    <h4 style={{ color: "#ffffff", fontSize: "18px", fontWeight: 600, marginBottom: "16px" }}>
+                      볼링장별 방문 통계
+                    </h4>
+                    <div style={{ display: "grid", gap: "12px" }}>
+                      {statistics.centerVisitStatistics.map((centerStat) => (
+                        <div
+                          key={centerStat.centerId}
+                          style={{
+                            padding: "16px",
+                            backgroundColor: "rgba(255, 255, 255, 0.05)",
+                            borderRadius: "8px",
+                          }}
+                        >
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                            <div style={{ color: "#ffffff", fontSize: "16px", fontWeight: 600 }}>
+                              {centerStat.centerName}
+                            </div>
+                            <div style={{ color: "#38bdf8", fontSize: "20px", fontWeight: 700 }}>
+                              {centerStat.visitCount.toLocaleString()}회
+                            </div>
+                          </div>
+                          {centerStat.lastVisitedAt && (
+                            <div style={{ color: "#9ca3af", fontSize: "14px" }}>
+                              마지막 방문: {new Date(centerStat.lastVisitedAt).toLocaleString("ko-KR")}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div style={{ textAlign: "center", padding: "40px", color: "#9ca3af" }}>
+                방문 통계를 불러올 수 없습니다.
               </div>
             )}
           </div>

@@ -17,6 +17,9 @@ const PATHS = {
   getQueues: "/staff-api/waiting/queues", // 대기열 조회
   assignLaneToQueue: "/staff-api/waiting/queues/assign", // 레인 배정
   finishLaneAssignment: "/staff-api/waiting/queues/finish", // 레인 배정 종료
+  
+  // 방문 통계
+  getVisitStatistics: "/staff-api/visit-logs/statistics", // 배정된 볼링장 방문 통계 조회
 };
 
 // 레인 상태 타입
@@ -107,6 +110,34 @@ export type UpdateCenterDto = {
   detailAddress?: string;
 };
 
+// 방문 통계 관련 타입
+export type VisitLogItemDto = {
+  logId: number;
+  centerId: number;
+  centerName: string;
+  visitedAt: string;
+};
+
+export type CenterVisitStatisticsDto = {
+  centerId: number;
+  centerName: string;
+  visitCount: number;
+  lastVisitedAt?: string;
+};
+
+export type VisitLogStatisticsDto = {
+  totalVisits: number;
+  centerId: number;
+  centerName: string;
+  userId?: number;
+  userName?: string;
+  todayVisits: number;
+  thisWeekVisits: number;
+  thisMonthVisits: number;
+  recentVisits: VisitLogItemDto[];
+  centerVisitStatistics: CenterVisitStatisticsDto[];
+};
+
 export const staffApi = {
   // 배정된 볼링장 조회
   getMyCenter: () =>
@@ -143,4 +174,8 @@ export const staffApi = {
   // 레인 배정 종료
   finishLaneAssignment: (data: LaneAssignmentFinishDto) =>
     axiosInstance.patch<void>(PATHS.finishLaneAssignment, data),
+
+  // 방문 통계 조회
+  getVisitStatistics: () =>
+    axiosInstance.get<ApiResponse<VisitLogStatisticsDto>>(PATHS.getVisitStatistics),
 };
