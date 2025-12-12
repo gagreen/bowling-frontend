@@ -1,0 +1,2354 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "볼링 API",
+    "description": "볼링장 관리 시스템 API 문서",
+    "version": "v1.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "볼링장",
+      "description": "볼링장 조회 API"
+    },
+    {
+      "name": "직원 관리",
+      "description": "직원 관리 API"
+    },
+    {
+      "name": "사용자 인증",
+      "description": "일반 사용자 인증 API"
+    },
+    {
+      "name": "노트",
+      "description": "볼링장 노트 관리 API"
+    },
+    {
+      "name": "점수 기록",
+      "description": "볼링 게임 점수 기록 API"
+    },
+    {
+      "name": "사용자",
+      "description": "사용자 조회 API"
+    },
+    {
+      "name": "즐겨찾기",
+      "description": "볼링장 즐겨찾기 관리 API"
+    },
+    {
+      "name": "직원",
+      "description": "직원 조회 API"
+    },
+    {
+      "name": "대기열 (사용자)",
+      "description": "사용자 대기열 관리 API"
+    },
+    {
+      "name": "볼링장 관리",
+      "description": "직원 볼링장 관리 API"
+    },
+    {
+      "name": "레인 관리",
+      "description": "볼링장 레인 관리 API"
+    },
+    {
+      "name": "직원 인증",
+      "description": "볼링장 직원 인증 API"
+    },
+    {
+      "name": "대기열 (직원)",
+      "description": "직원 대기열 관리 API"
+    }
+  ],
+  "paths": {
+    "/user-api/games/{gameId}/finish": {
+      "put": {
+        "tags": [
+          "점수 기록"
+        ],
+        "summary": "게임 종료",
+        "description": "게임을 종료하고 통계를 계산하여 저장합니다.",
+        "operationId": "finishGame",
+        "parameters": [
+          {
+            "name": "gameId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "게임 종료 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameDetailDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/centers/{centerId}/notes": {
+      "get": {
+        "tags": [
+          "노트"
+        ],
+        "summary": "볼링장 노트 조회",
+        "description": "특정 볼링장에 작성한 노트를 조회합니다.",
+        "operationId": "get",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CenterNoteVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "노트"
+        ],
+        "summary": "노트 수정",
+        "description": "작성한 노트를 수정합니다.",
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteWriteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "수정 성공"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "노트"
+        ],
+        "summary": "노트 작성",
+        "description": "볼링장에 노트를 작성합니다.",
+        "operationId": "add",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteWriteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "작성 성공"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "노트"
+        ],
+        "summary": "노트 삭제",
+        "description": "작성한 노트를 삭제합니다.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "삭제 성공"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/staff-api/centers/me": {
+      "get": {
+        "tags": [
+          "볼링장 관리"
+        ],
+        "summary": "배정된 볼링장 조회",
+        "description": "현재 로그인한 직원이 배정된 볼링장 정보를 조회합니다.",
+        "operationId": "getAssignedCenter",
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BowlingCenterVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "볼링장 관리"
+        ],
+        "summary": "배정된 볼링장 수정",
+        "description": "현재 로그인한 직원이 배정된 볼링장 정보를 수정합니다.",
+        "operationId": "updateAssignedCenter",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BowlingCenterUpdateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "수정 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BowlingCenterVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/games": {
+      "get": {
+        "tags": [
+          "점수 기록"
+        ],
+        "summary": "게임 기록 조회",
+        "description": "검색 조건에 따라 게임 기록을 조회합니다.",
+        "operationId": "getGames",
+        "parameters": [
+          {
+            "name": "dto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/GameSearchDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "점수 기록"
+        ],
+        "summary": "게임 기록 (완료된 게임)",
+        "description": "완료된 게임의 모든 프레임과 롤 정보를 한 번에 기록합니다.",
+        "operationId": "recordGame",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameRecordDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "기록 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameDetailDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/games/{gameId}/rolls": {
+      "post": {
+        "tags": [
+          "점수 기록"
+        ],
+        "summary": "롤 기록",
+        "description": "게임 도중 롤 점수를 기록합니다. 프레임이 없으면 자동으로 생성됩니다.",
+        "operationId": "addRoll",
+        "parameters": [
+          {
+            "name": "gameId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RollAddDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "기록 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RollResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/games/start": {
+      "post": {
+        "tags": [
+          "점수 기록"
+        ],
+        "summary": "게임 시작",
+        "description": "새로운 게임을 시작합니다.",
+        "operationId": "startGame",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameStartDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "게임 시작 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/centers/{centerId}/queues": {
+      "post": {
+        "tags": [
+          "대기열 (사용자)"
+        ],
+        "summary": "대기 등록",
+        "description": "볼링장 대기열에 등록합니다. 레인이 널널하더라도 대기열에 등록한 후 할당됩니다.",
+        "operationId": "registerToQueue",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WaitingRegisterDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "등록 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitingQueueVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "대기열 (사용자)"
+        ],
+        "summary": "대기 취소",
+        "description": "등록한 대기열을 취소합니다.",
+        "operationId": "cancelQueue",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "취소 성공"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/centers/{centerId}/favorites": {
+      "post": {
+        "tags": [
+          "즐겨찾기"
+        ],
+        "summary": "즐겨찾기 추가",
+        "description": "볼링장을 즐겨찾기에 추가합니다.",
+        "operationId": "add_1",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "추가 성공"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "즐겨찾기"
+        ],
+        "summary": "즐겨찾기 제거",
+        "description": "즐겨찾기에서 볼링장을 제거합니다.",
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "제거 성공"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/auth/test": {
+      "post": {
+        "tags": [
+          "사용자 인증"
+        ],
+        "summary": "인증 테스트",
+        "description": "JWT 토큰을 통한 인증 테스트용 엔드포인트입니다.",
+        "operationId": "test",
+        "responses": {
+          "200": {
+            "description": "인증 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/auth/sign-up": {
+      "post": {
+        "tags": [
+          "사용자 인증"
+        ],
+        "summary": "사용자 회원가입",
+        "description": "새로운 사용자를 등록합니다.",
+        "operationId": "signUp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "회원가입 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user-api/auth/sign-in": {
+      "post": {
+        "tags": [
+          "사용자 인증"
+        ],
+        "summary": "사용자 로그인",
+        "description": "계정과 비밀번호를 통해 로그인하고 JWT 토큰을 발급받습니다.",
+        "operationId": "signIn",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignInDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "로그인 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user-api/auth/refresh": {
+      "post": {
+        "tags": [
+          "사용자 인증"
+        ],
+        "summary": "토큰 갱신",
+        "description": "리프레시 토큰을 사용하여 새로운 액세스 토큰과 리프레시 토큰을 발급받습니다.",
+        "operationId": "refresh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "토큰 갱신 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-api/waiting/queues/assign": {
+      "post": {
+        "tags": [
+          "대기열 (직원)"
+        ],
+        "summary": "레인 배정",
+        "description": "대기열의 항목에 레인을 배정합니다. 레인 배정 시 자동으로 대기 상태가 DONE으로 변경됩니다.",
+        "operationId": "assignLaneToQueue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LaneAssignmentDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "배정 성공"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/staff-api/lanes": {
+      "get": {
+        "tags": [
+          "레인 관리"
+        ],
+        "summary": "내 볼링장 레인 목록 조회",
+        "description": "로그인한 직원이 소속된 볼링장의 레인 목록을 조회합니다.",
+        "operationId": "getLanesOfMyCenter",
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaneVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "레인 관리"
+        ],
+        "summary": "레인 추가",
+        "description": "현재 배정된 볼링장에 새로운 레인을 추가합니다.",
+        "operationId": "createLane",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LaneCreateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "생성 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaneVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/staff-api/auth/sign-up": {
+      "post": {
+        "tags": [
+          "직원 인증"
+        ],
+        "summary": "직원 회원가입",
+        "description": "새로운 직원을 등록합니다. 볼링장에 소속되어야 합니다.",
+        "operationId": "signUp_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffSignUpDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "회원가입 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffVo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-api/auth/sign-in": {
+      "post": {
+        "tags": [
+          "직원 인증"
+        ],
+        "summary": "직원 로그인",
+        "description": "직원 계정과 비밀번호를 통해 로그인하고 JWT 토큰을 발급받습니다.",
+        "operationId": "signIn_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignInDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "로그인 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-api/auth/refresh": {
+      "post": {
+        "tags": [
+          "직원 인증"
+        ],
+        "summary": "토큰 갱신",
+        "description": "리프레시 토큰을 사용하여 새로운 액세스 토큰과 리프레시 토큰을 발급받습니다.",
+        "operationId": "refresh_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "토큰 갱신 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-api/waiting/queues/finish": {
+      "patch": {
+        "tags": [
+          "대기열 (직원)"
+        ],
+        "summary": "레인 배정 종료",
+        "description": "레인 배정을 종료하고 finishedAt을 설정합니다. 레인이 다시 사용 가능해집니다.",
+        "operationId": "finishLaneAssignment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LaneAssignmentFinishDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "종료 성공"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/staff-api/staffs/me/center": {
+      "patch": {
+        "tags": [
+          "직원 관리"
+        ],
+        "summary": "볼링장 배정",
+        "description": "로그인한 직원에게 볼링장을 배정합니다.",
+        "operationId": "assignCenter",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffAssignCenterDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "배정 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/staff-api/lanes/{laneId}/status": {
+      "patch": {
+        "tags": [
+          "레인 관리"
+        ],
+        "summary": "레인 상태 변경",
+        "description": "특정 레인의 상태를 변경합니다.",
+        "operationId": "updateStatus",
+        "parameters": [
+          {
+            "name": "laneId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LaneStatusUpdateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "변경 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaneVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/users": {
+      "get": {
+        "tags": [
+          "사용자"
+        ],
+        "summary": "사용자 목록 조회",
+        "description": "전체 사용자 목록을 조회합니다.",
+        "operationId": "getUsers",
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/queues/my": {
+      "get": {
+        "tags": [
+          "대기열 (사용자)"
+        ],
+        "summary": "내 대기 상태 조회",
+        "description": "로그인한 사용자의 대기 순번을 조회합니다.",
+        "operationId": "getMyQueueStatus",
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitingListItem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/notes": {
+      "get": {
+        "tags": [
+          "노트"
+        ],
+        "summary": "노트 목록 조회",
+        "description": "작성한 노트 목록을 페이지네이션으로 조회합니다.",
+        "operationId": "getFavorites",
+        "parameters": [
+          {
+            "name": "dto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/BowlingCenterSearchDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CenterNoteVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/games/{gameId}": {
+      "get": {
+        "tags": [
+          "점수 기록"
+        ],
+        "summary": "게임 상세 조회",
+        "description": "게임 상세 정보를 조회합니다. 프레임과 롤 리스트를 포함합니다.",
+        "operationId": "getGameDetail",
+        "parameters": [
+          {
+            "name": "gameId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameDetailDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/favorites": {
+      "get": {
+        "tags": [
+          "즐겨찾기"
+        ],
+        "summary": "즐겨찾기 목록 조회",
+        "description": "즐겨찾기한 볼링장 목록을 페이지네이션으로 조회합니다.",
+        "operationId": "getFavorites_1",
+        "parameters": [
+          {
+            "name": "dto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Pageable"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BowlingCenterVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user-api/centers": {
+      "get": {
+        "tags": [
+          "볼링장"
+        ],
+        "summary": "볼링장 목록 조회",
+        "description": "검색 조건에 따라 볼링장 목록을 페이지네이션으로 조회합니다.",
+        "operationId": "searchList",
+        "parameters": [
+          {
+            "name": "dto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/BowlingCenterSearchDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BowlingCenterVo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user-api/centers/{centerId}": {
+      "get": {
+        "tags": [
+          "볼링장"
+        ],
+        "summary": "볼링장 상세 조회",
+        "description": "볼링장 ID로 상세 정보를 조회합니다.",
+        "operationId": "detail",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BowlingCenterVo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user-api/centers/{centerId}/queues/status": {
+      "get": {
+        "tags": [
+          "대기열 (사용자)"
+        ],
+        "summary": "볼링장 대기 상태 조회",
+        "description": "볼링장에서 바로 입장 가능한지, 대기 등록이 필요한지 조회합니다.",
+        "operationId": "getCenterQueueStatus",
+        "parameters": [
+          {
+            "name": "centerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitingStatusDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-api/waiting/queues": {
+      "get": {
+        "tags": [
+          "대기열 (직원)"
+        ],
+        "summary": "대기열 조회",
+        "description": "배정된 센터의 대기열을 조회합니다.",
+        "operationId": "getCenterQueues",
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitingListItem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/staff-api/staffs": {
+      "get": {
+        "tags": [
+          "직원"
+        ],
+        "summary": "직원 목록 조회",
+        "description": "전체 직원 목록을 조회합니다.",
+        "operationId": "getUsers_1",
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserVo"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FrameDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "frameNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "frameScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isCompleted": {
+            "type": "boolean"
+          },
+          "rolls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RollDetailDto"
+            }
+          }
+        }
+      },
+      "GameDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "centerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "totalScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "strikeCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "spareCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "gutterCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FrameDetailDto"
+            }
+          }
+        }
+      },
+      "RollDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rollNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pins": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "NoteWriteDto": {
+        "type": "object",
+        "description": "노트 작성 요청",
+        "properties": {
+          "centerId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "볼링장 ID",
+            "example": 1
+          },
+          "content": {
+            "type": "string",
+            "description": "노트 내용",
+            "example": "볼링장이 깨끗하고 좋았습니다."
+          }
+        },
+        "required": [
+          "content"
+        ]
+      },
+      "BowlingCenterUpdateDto": {
+        "type": "object",
+        "description": "볼링장 수정 요청",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "볼링장 이름",
+            "example": "스타볼링장",
+            "maxLength": 64,
+            "minLength": 0
+          },
+          "state": {
+            "type": "string",
+            "description": "시/도",
+            "example": "서울특별시",
+            "maxLength": 32,
+            "minLength": 0
+          },
+          "city": {
+            "type": "string",
+            "description": "시/군/구",
+            "example": "강남구",
+            "maxLength": 32,
+            "minLength": 0
+          },
+          "district": {
+            "type": "string",
+            "description": "읍/면/동",
+            "example": "역삼동",
+            "maxLength": 32,
+            "minLength": 0
+          },
+          "detailAddress": {
+            "type": "string",
+            "description": "상세 주소",
+            "example": "123-45",
+            "maxLength": 32,
+            "minLength": 0
+          },
+          "telNumber": {
+            "type": "string",
+            "description": "전화번호",
+            "example": "0212345678",
+            "maxLength": 11,
+            "minLength": 0
+          }
+        }
+      },
+      "BowlingCenterVo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 0
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 0
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 0
+          },
+          "district": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 0
+          },
+          "detailAddress": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 0
+          },
+          "telNumber": {
+            "type": "string",
+            "maxLength": 11,
+            "minLength": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isMyFavorite": {
+            "type": "boolean"
+          },
+          "myNote": {
+            "type": "string"
+          },
+          "laneCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "city",
+          "createdAt",
+          "detailAddress",
+          "district",
+          "state",
+          "updatedAt"
+        ]
+      },
+      "FrameRecordDto": {
+        "type": "object",
+        "description": "프레임 기록",
+        "properties": {
+          "frameNumber": {
+            "type": "integer",
+            "format": "int32",
+            "description": "프레임 번호",
+            "example": 1
+          },
+          "rolls": {
+            "type": "array",
+            "description": "롤 목록",
+            "items": {
+              "$ref": "#/components/schemas/RollRecordDto"
+            }
+          }
+        },
+        "required": [
+          "frameNumber",
+          "rolls"
+        ]
+      },
+      "GameRecordDto": {
+        "type": "object",
+        "description": "게임 기록 요청",
+        "properties": {
+          "centerId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "볼링장 ID",
+            "example": 1
+          },
+          "frames": {
+            "type": "array",
+            "description": "프레임 목록",
+            "items": {
+              "$ref": "#/components/schemas/FrameRecordDto"
+            }
+          }
+        },
+        "required": [
+          "centerId",
+          "frames"
+        ]
+      },
+      "RollRecordDto": {
+        "type": "object",
+        "description": "롤 기록",
+        "properties": {
+          "rollNumber": {
+            "type": "integer",
+            "format": "int32",
+            "description": "롤 번호",
+            "example": 1
+          },
+          "pins": {
+            "type": "integer",
+            "format": "int32",
+            "description": "쓰러뜨린 핀 수",
+            "example": 7
+          }
+        },
+        "required": [
+          "pins",
+          "rollNumber"
+        ]
+      },
+      "RollAddDto": {
+        "type": "object",
+        "description": "롤 추가 요청",
+        "properties": {
+          "frameNumber": {
+            "type": "integer",
+            "format": "int32",
+            "description": "프레임 번호",
+            "example": 1
+          },
+          "rollNumber": {
+            "type": "integer",
+            "format": "int32",
+            "description": "롤 번호",
+            "example": 1
+          },
+          "pins": {
+            "type": "integer",
+            "format": "int32",
+            "description": "쓰러뜨린 핀 수",
+            "example": 7
+          }
+        },
+        "required": [
+          "frameNumber",
+          "pins",
+          "rollNumber"
+        ]
+      },
+      "RollResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "frameId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "frameNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rollNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pins": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "GameStartDto": {
+        "type": "object",
+        "description": "게임 시작 요청",
+        "properties": {
+          "centerId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "볼링장 ID",
+            "example": 1
+          }
+        },
+        "required": [
+          "centerId"
+        ]
+      },
+      "GameVo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserVo"
+          },
+          "center": {
+            "$ref": "#/components/schemas/BowlingCenterVo"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "totalScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "strikeCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "spareCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "gutterCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UserVo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "account": {
+            "type": "string",
+            "maxLength": 24,
+            "minLength": 0
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 24,
+            "minLength": 0
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 24,
+            "minLength": 0
+          },
+          "phoneNumber": {
+            "type": "string",
+            "maxLength": 11,
+            "minLength": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "account",
+          "createdAt",
+          "name",
+          "nickname",
+          "phoneNumber",
+          "updatedAt"
+        ]
+      },
+      "WaitingRegisterDto": {
+        "type": "object",
+        "description": "대기 등록 요청",
+        "properties": {
+          "centerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "peopleCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "인원 수",
+            "example": 4
+          }
+        },
+        "required": [
+          "peopleCount"
+        ]
+      },
+      "WaitingQueueVo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "peopleCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "statusDesc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt"
+        ]
+      },
+      "SignUpDto": {
+        "type": "object",
+        "description": "사용자 회원가입 요청",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "사용자 계정",
+            "example": "user123"
+          },
+          "password": {
+            "type": "string",
+            "description": "비밀번호",
+            "example": "password123"
+          },
+          "name": {
+            "type": "string",
+            "description": "이름",
+            "example": "홍길동"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "닉네임",
+            "example": "길동이"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "전화번호",
+            "example": "01012345678"
+          }
+        },
+        "required": [
+          "account",
+          "name",
+          "nickname",
+          "password",
+          "phoneNumber"
+        ]
+      },
+      "UserDto": {
+        "type": "object",
+        "description": "사용자 정보 응답",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "사용자 계정",
+            "example": "user123"
+          },
+          "name": {
+            "type": "string",
+            "description": "이름",
+            "example": "홍길동"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "닉네임",
+            "example": "길동이"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "전화번호",
+            "example": "01012345678"
+          }
+        }
+      },
+      "SignInDto": {
+        "type": "object",
+        "description": "사용자 로그인 요청",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "사용자 계정",
+            "example": "user123"
+          },
+          "password": {
+            "type": "string",
+            "description": "비밀번호",
+            "example": "password123"
+          }
+        },
+        "required": [
+          "account",
+          "password"
+        ]
+      },
+      "SignInResultDto": {
+        "type": "object",
+        "description": "JWT 토큰 응답",
+        "properties": {
+          "grantType": {
+            "type": "string",
+            "description": "인증 타입",
+            "example": "Bearer"
+          },
+          "accessToken": {
+            "type": "string",
+            "description": "액세스 토큰",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "refreshToken": {
+            "type": "string",
+            "description": "리프레시 토큰",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nickname": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accessToken",
+          "grantType",
+          "refreshToken"
+        ]
+      },
+      "RefreshTokenRequest": {
+        "type": "object",
+        "description": "토큰 갱신 요청",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "리프레시 토큰",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "LaneAssignmentDto": {
+        "type": "object",
+        "description": "레인 배정 요청",
+        "properties": {
+          "queueId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "대기열 ID",
+            "example": 1
+          },
+          "laneId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "레인 ID",
+            "example": 1
+          }
+        },
+        "required": [
+          "laneId",
+          "queueId"
+        ]
+      },
+      "LaneCreateDto": {
+        "type": "object",
+        "description": "레인 생성 요청",
+        "properties": {
+          "laneNumber": {
+            "type": "integer",
+            "format": "int32",
+            "description": "레인 번호",
+            "example": 1
+          },
+          "status": {
+            "type": "string",
+            "description": "레인 상태",
+            "enum": [
+              "NORMAL",
+              "ERROR",
+              "CLOSED"
+            ],
+            "example": "NORMAL"
+          }
+        },
+        "required": [
+          "laneNumber"
+        ]
+      },
+      "LaneVo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "laneNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "isAssigned": {
+            "type": "boolean"
+          },
+          "assignedQueue": {
+            "$ref": "#/components/schemas/WaitingQueueVo"
+          },
+          "statusDesc": {
+            "type": "string"
+          }
+        }
+      },
+      "StaffSignUpDto": {
+        "type": "object",
+        "description": "직원 회원가입 요청",
+        "properties": {
+          "centerId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "볼링장 ID",
+            "example": 1
+          },
+          "account": {
+            "type": "string",
+            "description": "직원 계정",
+            "example": "staff123"
+          },
+          "password": {
+            "type": "string",
+            "description": "비밀번호",
+            "example": "password123"
+          },
+          "name": {
+            "type": "string",
+            "description": "이름",
+            "example": "김직원"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "전화번호",
+            "example": "01012345678"
+          }
+        },
+        "required": [
+          "account",
+          "centerId",
+          "name",
+          "password",
+          "phoneNumber"
+        ]
+      },
+      "StaffVo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "center": {
+            "$ref": "#/components/schemas/BowlingCenterVo"
+          },
+          "account": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 0
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 0
+          },
+          "phoneNumber": {
+            "type": "string",
+            "maxLength": 11,
+            "minLength": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "account",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "LaneAssignmentFinishDto": {
+        "type": "object",
+        "description": "레인 배정 종료 요청",
+        "properties": {
+          "laneId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "레인 ID",
+            "example": 1
+          }
+        },
+        "required": [
+          "laneId"
+        ]
+      },
+      "StaffAssignCenterDto": {
+        "type": "object",
+        "description": "볼링장 배정 요청",
+        "properties": {
+          "centerId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "볼링장 ID",
+            "example": 1
+          }
+        },
+        "required": [
+          "centerId"
+        ]
+      },
+      "LaneStatusUpdateDto": {
+        "type": "object",
+        "description": "레인 상태 변경 요청",
+        "properties": {
+          "laneId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "레인 ID",
+            "example": 1
+          },
+          "status": {
+            "type": "string",
+            "description": "변경할 레인 상태",
+            "enum": [
+              "NORMAL",
+              "ERROR",
+              "CLOSED"
+            ],
+            "example": "AVAILABLE"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "WaitingListItem": {
+        "type": "object",
+        "properties": {
+          "queueId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "centerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "peopleCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "orderNo": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "BowlingCenterSearchDto": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sort": {
+            "type": "string"
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          }
+        }
+      },
+      "CenterNoteVo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "center": {
+            "$ref": "#/components/schemas/BowlingCenterVo"
+          },
+          "content": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "center",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "GameSearchDto": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "Pageable": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "WaitingStatusDto": {
+        "type": "object",
+        "properties": {
+          "waitingTeam": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "didRegister": {
+            "type": "boolean"
+          },
+          "shouldWait": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "name": "Authorization",
+        "in": "header",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

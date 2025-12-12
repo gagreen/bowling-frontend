@@ -1,0 +1,235 @@
+.page {
+  min-height: 100vh;
+  padding: 32px 24px 64px;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.2), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.15), transparent 35%),
+    linear-gradient(180deg, #0b1020 0%, #0f172a 60%, #0b1020 100%);
+  color: #e8edf6;
+  font-family: var(--font-geist-sans);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  padding: 32px;
+  background: #0b1020;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/bowling_home.png") center/cover no-repeat;
+  opacity: 0.85;
+  transform: scale(1.06);
+  filter: blur(3px);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(10, 14, 30, 0.78), rgba(15, 23, 42, 0.64), rgba(10, 14, 30, 0.8));
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  display: grid;
+  gap: 12px;
+  overflow: visible;
+}
+
+.kicker {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #9dd2ff;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: #d7deeb;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.primary,
+.secondary {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.primary {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #0b1020;
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.35);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 40px rgba(14, 165, 233, 0.45);
+}
+
+.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8edf6;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.menuSection {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.sectionHeader p {
+  margin: 6px 0 0;
+  color: #c5ccda;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.card h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.cardDesc {
+  margin: 0;
+  color: #c8cfde;
+  font-size: 13px;
+}
+
+.card ul {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.linkGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.linkChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.linkPrimary {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #0b1020;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+}
+
+.linkPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(14, 165, 233, 0.45);
+}
+
+.linkSecondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8edf6;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.linkSecondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.card li {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 24px 16px 48px;
+  }
+
+  .hero {
+    min-height: 320px;
+    padding: 24px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+}
